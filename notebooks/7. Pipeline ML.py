@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.20.2"
+__generated_with = "0.26.1"
 app = marimo.App()
 
 
@@ -26,7 +26,6 @@ def _(mo):
 
     <img src="https://media.giphy.com/media/l46CwEYnbFtFfjZNS/giphy.gif" />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -58,7 +57,6 @@ def _(mo):
 
     Commençons par importer les librairies nécessaires aux fonctions que nous développerons.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -83,7 +81,6 @@ def _(mo):
     warnings.filterwarnings('ignore')
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -101,7 +98,6 @@ def _(mo):
         override_schemas: dict[str, type]
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -116,7 +112,6 @@ def _(mo):
 
     Par exemple, l'hyper-paramètre `max_depth` doit être entier, mais un point de l'espace peut produire un flottant ($10.0$ au lieu de $10$). Dans ce cas, il faut forcer la conversion en entier pour éviter une erreur générée par LightGBM.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -151,7 +146,6 @@ def _(mo):
     ]
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -167,7 +161,6 @@ def _(mo):
     Nous allons devoir créer une fonction qui vérifie le typage afin que faire taire cette erreur lancé par `ty`
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -183,7 +176,6 @@ def _(mo):
         raise ValueError(f"Unsupported model: {type(instance)}")
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -216,7 +208,6 @@ def _(mo):
         return model
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -226,7 +217,6 @@ def _(mo):
 
     Voyons maintenant la deuxième fonction `optimize_hyp`.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -268,7 +258,6 @@ def _(mo):
         return fmin(fn=objective, space=search_space, algo=tpe.suggest, max_evals=max_evals)
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -282,7 +271,6 @@ def _(mo):
 
     Enfin, la dernière fonction `auto_ml`, qui sera utilisée par le node Kedro.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -334,7 +322,6 @@ def _(mo):
 
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -350,7 +337,6 @@ def _(mo):
 
     Pour terminer, on tourne le meilleur modèle parmi tous les modèles optimisés.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -394,7 +380,6 @@ def _(mo):
         ])
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -404,7 +389,6 @@ def _(mo):
 
     On installera les packages nécessaires avec `uv add lightgbm hyperopt` en vérifiant que l'on soit bien dans l'environnement virtuel.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -416,7 +400,6 @@ def _(mo):
     uv run kedro run --pipeline training
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -428,7 +411,6 @@ def _(mo):
 
     ![alt](public/kedro3.png)
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -502,7 +484,6 @@ def _(mo):
         )
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -517,7 +498,6 @@ def _(mo):
     gcs_primary_folder: "<NOM_DU_BUCKET>/primary.csv"
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -559,7 +539,6 @@ def _(mo):
 
     6. Créer une clée d'authentification pour le PC Local
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -589,7 +568,6 @@ def _(mo):
 
     Il reste maintenant à spécifier le chemin d'accès à la clé du compte de service dans la variable d'environnement `GOOGLE_APPLICATION_CREDENTIALS`. À noter que cette manipulation sera nécessaire **lorsque l'on démarre un nouveau terminal**.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -605,7 +583,6 @@ def _(mo):
     set GOOGLE_APPLICATION_CREDENTIALS=conf/local/service-account.json
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -625,7 +602,6 @@ def _(mo):
 
     ![](public/pipeline_ml4.png)
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -633,7 +609,6 @@ def _(mo):
     mo.md(r"""
     ## Linting et Refactoring
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -645,7 +620,6 @@ def _(mo):
     uv add --dev ruff
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -656,7 +630,6 @@ def _(mo):
     line-length = 120
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -699,7 +672,6 @@ def _(mo):
 
     Il faudra ensuite pousser le code local vers le dépôt distant. Et tout ceci peut être réalisé avec `pre-commit`.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -707,7 +679,6 @@ def _(mo):
     mo.md(r"""
     ### Pre-commit
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -718,7 +689,6 @@ def _(mo):
     uv add pre-commit
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -787,7 +757,6 @@ def _(mo):
     git push
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -801,7 +770,6 @@ def _(mo):
     - Ensuite, nous avons combiné une partie des pipelines (encodage et entraînement) en un seul.
     - Pour finir, nous avons appliqué les bonnes pratiques de développement en vérifiant les codes Python avec la norme PEP 8.
     """)
-    return
 
 
 if __name__ == "__main__":

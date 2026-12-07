@@ -46,19 +46,6 @@ def _(mo):
 
 @app.cell
 def _():
-    import sys
-    import numpy
-    import sklearn
-    import lightgbm
-
-    print("Python :", sys.version)
-    print("NumPy :", numpy.__version__)
-    print("Scikit-learn :", sklearn.__version__)
-    print("LightGBM :", lightgbm.__version__)
-
-
-@app.cell
-def _():
     import os
     import numpy as np
     import pandas as pd
