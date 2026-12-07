@@ -4,3 +4,4 @@ notebooks/__marimo__
 .idea
 data
 uv.lock
+.venv
