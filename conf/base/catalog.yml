@@ -33,3 +33,6 @@ transform_pipeline:
 model:
   type: pickle.PickleDataset
   filepath: data/06_model/model.pkl
+
+mlflow_model_uri:
+  type: MemoryDataset
