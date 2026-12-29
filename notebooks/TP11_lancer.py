@@ -91,7 +91,6 @@ def save_pr_curve(X, y, model):
 
 
 def train_model_local(params):
-
     with mlflow.start_run():  # as run:
         model = LGBMClassifier(**params, objective="binary", verbose=-1)
         model.fit(X_train, y_train)
