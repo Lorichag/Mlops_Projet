@@ -9,4 +9,4 @@ steps:
     env:
       - "UV_CACHE_DIR=/root/.cache/uv"
 
-logs_bucket: gs://bucket-tp8/logs_build_cloud_build
+logs_bucket: gs://bucket-tp7/logs_build_cloud_build
