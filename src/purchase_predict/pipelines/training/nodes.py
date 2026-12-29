@@ -194,11 +194,12 @@ def auto_ml(
         signature = infer_signature(X_train, best_model["model"].predict(X_train))
         save_pr_curve(X_test, y_test, best_model["model"])
 
-        mlflow.log_metrics(model_metrics)  # ty: ignore[possibly-missing-attribute]
-        mlflow.log_params(best_model["params"])  # ty: ignore[possibly-missing-attribute]
+        mlflow.log_metrics(model_metrics)
+        mlflow.log_params(optimum_params)
         # Only use if validation curves are produced
-        mlflow.log_artifacts("data/08_reporting", artifact_path="plots")  # ty: ignore[possibly-missing-attribute]
-        mlflow.log_artifact("data/04_feature/transform_pipeline.pkl")  # ty: ignore[possibly-missing-attribute]
+        # mlflow.log_artifacts("data/08_reporting", artifact_path="plots")
+        mlflow.log_artifact("data/04_feature/transform_pipeline.pkl")
+        mlflow.sklearn.log_model(best_model["model"], "model")  # ty: ignore[possibly-missing-attribute]
 
         mlflow_info = mlflow.sklearn.log_model(best_model["model"], name="model", signature=signature)
 
